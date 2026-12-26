@@ -3,175 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfólio & Repositório de Projetos</title>
+  <title>Lucas Xavier | Portfólio e Repositório de Projetos</title>
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Inter', sans-serif;
     }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.25), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.18), transparent 40%),
+                  radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.12), transparent 50%);
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-violet-500/40 selection:text-white">
+  <!-- Fundo decorativo com brilho sutil -->
+  <div class="fixed inset-0 hero-glow pointer-events-none -z-10"></div>
 
-  <!-- Cabeçalho -->
-  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center font-extrabold text-sm shadow-lg shadow-purple-900/40">
+  <!-- Cabeçalho / Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-sky-500 flex items-center justify-center font-bold text-sm shadow-lg shadow-violet-900/30 group-hover:scale-105 transition">
           &lt;/&gt;
+        </span>
+        <div class="leading-tight">
+          <div class="font-bold text-slate-100 text-sm sm:text-base">Lucas Xavier</div>
+          <div class="text-[11px] text-slate-400">Repositório &amp; Portfólio</div>
         </div>
-        <div>
-          <h1 id="ownerNameHeader" class="font-bold text-sm sm:text-base leading-tight">Lucas Xavier</h1>
-          <p class="text-[11px] text-slate-400">Repositório & Portfólio</p>
-        </div>
-      </div>
+      </a>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a id="githubLinkHeader" href="https://github.com/lucas-xavier-tech" target="_blank" rel="noopener noreferrer"
-           class="px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-medium text-slate-200 hover:bg-slate-800 transition">
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://github.com/lucas-xavier-tech"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition"
+        >
           GitHub
         </a>
-        <a id="linkedinLinkHeader" href="https://www.linkedin.com/in/lucas-xavier-tech/" target="_blank" rel="noopener noreferrer"
-           class="px-3 py-1.5 rounded-lg bg-purple-600 text-xs font-semibold text-white hover:bg-purple-500 transition">
+        <a
+          href="https://www.linkedin.com/in/lucas-xavier-tech/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-sky-600/90 hover:bg-sky-500 text-white transition shadow-sm"
+        >
           LinkedIn
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <!-- Conteúdo Principal -->
-  <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+    <!-- Seção Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Disponível para oportunidades
+        </div>
 
-    <!-- Seção de Apresentação (Hero) -->
-    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-purple-950/40 border border-slate-800 p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
-      <div class="space-y-4 max-w-2xl">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold">
-          ● Disponível para oportunidades
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-          Meus Projetos &amp; Soluções Web
-        </h2>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Bem-vindo ao meu repositório pessoal! Aqui eu reúno os sistemas, aplicações web e experimentos que venho construindo com foco em resolver problemas reais, explorando <strong class="text-white">diferentes tecnologias, ferramentas e soluções modernas</strong>.
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Meus Projetos &amp; <span class="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-sky-400 bg-clip-text text-transparent">Soluções Web</span>
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Bem-vindo ao meu repositório pessoal! Aqui eu reúno os sistemas, aplicações web e experimentos que venho construindo com foco em resolver problemas reais, explorando diferentes tecnologias, ferramentas e soluções modernas.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="openProjectModal()"
-                  class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-purple-900/30 transition">
-            + Adicionar Novo Projeto
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            id="btnOpenModal"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm shadow-lg shadow-violet-900/40 transition flex items-center gap-2 cursor-pointer"
+          >
+            <span>+ Adicionar Novo Projeto</span>
           </button>
-          <a href="#projetos"
-             class="px-4 py-2.5 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-200 text-xs sm:text-sm font-medium transition">
+          <a
+            href="#projetos"
+            class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200 font-medium text-sm transition"
+          >
             Ver todos os projetos
           </a>
         </div>
       </div>
 
-      <!-- Resumo rápido -->
-      <div class="grid grid-cols-2 gap-3 shrink-0 w-full md:w-64">
-        <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4">
-          <p id="totalProjectsStat" class="text-2xl font-extrabold text-purple-400">1</p>
-          <p class="text-xs text-slate-400 mt-1">Projeto(s) publicado(s)</p>
+      <!-- Cards de Estatísticas -->
+      <div class="lg:col-span-4 grid grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <span id="statCount" class="text-3xl sm:text-4xl font-extrabold text-white">1</span>
+          <span class="text-xs sm:text-sm text-slate-400 mt-1">Projeto(s) publicado(s)</span>
         </div>
-        <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4">
-          <p class="text-2xl font-extrabold text-emerald-400">100%</p>
-          <p class="text-xs text-slate-400 mt-1">Foco em projetos reais</p>
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <span class="text-3xl sm:text-4xl font-extrabold text-emerald-400">100%</span>
+          <span class="text-xs sm:text-sm text-slate-400 mt-1">Foco em projetos reais</span>
         </div>
       </div>
     </section>
 
-    <!-- Barra de Busca e Filtros -->
+    <!-- Seção Repositório de Projetos -->
     <section id="projetos" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h3 class="text-xl font-bold text-white">Repositório de Projetos</h3>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Repositório de Projetos</h2>
         </div>
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input id="searchInput" type="text" placeholder="Buscar projeto ou tecnologia..."
-                 oninput="renderProjects()"
-                 class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-60" />
-          <select id="techFilter" onchange="renderProjects()"
-                  class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500">
-            <option value="todas">Todas as tecnologias</option>
-            <option value="React">React</option>
-            <option value="Firebase">Firebase</option>
-            <option value="JavaScript">JavaScript</option>
-            <option value="IA">IA / APIs</option>
+
+        <!-- Filtros -->
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar projeto ou tecnologia..."
+            class="w-full sm:w-64 px-4 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/60"
+          />
+          <select
+            id="techFilter"
+            class="w-full sm:w-48 px-4 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-500/60"
+          >
+            <option value="">Todas as tecnologias</option>
           </select>
         </div>
       </div>
 
-      <!-- Grade de Projetos -->
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Os cards são renderizados automaticamente via JavaScript -->
+      <!-- Grid de Cards -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Estado vazio -->
+      <div id="emptyState" class="hidden glass-card rounded-2xl p-10 text-center space-y-2">
+        <p class="text-slate-200 font-semibold">Nenhum projeto encontrado</p>
+        <p class="text-sm text-slate-400">Tente limpar a busca ou selecionar outra tecnologia.</p>
       </div>
     </section>
-
   </main>
 
-  <!-- Modal para Adicionar / Editar Projeto -->
-  <div id="projectModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
-    <form onsubmit="saveProject(event)" class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
+  <!-- Rodapé -->
+  <footer class="border-t border-slate-800/80 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+      <span>© <span id="yearNow"></span> Lucas Xavier — Ciência da Computação (UNICSUL)</span>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/lucas-xavier-tech" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/lucas-xavier-tech/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Adicionar Novo Projeto (salvo localmente) -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-lg rounded-2xl p-6 sm:p-7 space-y-5 border border-slate-700 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h4 class="text-base font-bold text-white">Publicar Novo Projeto</h4>
-        <button type="button" onclick="closeProjectModal()" class="text-slate-400 hover:text-white text-lg leading-none">&times;</button>
+        <div>
+          <h3 class="text-lg font-bold text-white">Adicionar Novo Projeto</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Salvo apenas neste navegador (rascunho local).</p>
+        </div>
+        <button id="btnCloseModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-2 cursor-pointer">&times;</button>
       </div>
 
-      <div class="space-y-3 text-xs">
+      <form id="projectForm" class="space-y-4">
         <div>
-          <label class="block text-slate-400 mb-1">Nome do Projeto *</label>
-          <input id="projTitle" type="text" required placeholder="Ex: Controle Financeiro Web"
-                 class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          <label class="block text-xs font-medium text-slate-300 mb-1" for="projTitle">Nome do projeto *</label>
+          <input id="projTitle" type="text" required placeholder="Ex: Sistema de Tarefas" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
         </div>
+
         <div>
-          <label class="block text-slate-400 mb-1">Descrição curta *</label>
-          <textarea id="projDesc" rows="3" required placeholder="O que esse projeto faz e qual problema ele resolve?"
-                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+          <label class="block text-xs font-medium text-slate-300 mb-1" for="projDesc">Descrição *</label>
+          <textarea id="projDesc" rows="3" required placeholder="Explique o que o projeto resolve..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
         </div>
+
         <div>
-          <label class="block text-slate-400 mb-1">Tecnologias (separadas por vírgula)</label>
-          <input id="projTechs" type="text" placeholder="Ex: React, JavaScript, Firebase, Tailwind CSS"
-                 class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          <label class="block text-xs font-medium text-slate-300 mb-1" for="projTechs">Tecnologias (separadas por vírgula)</label>
+          <input id="projTechs" type="text" placeholder="React, Tailwind CSS, Firebase" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
         </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-slate-400 mb-1">Link do Site no Ar</label>
-            <input id="projLiveUrl" type="url" placeholder="https://..."
-                   class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+            <label class="block text-xs font-medium text-slate-300 mb-1" for="projLive">Link do site no ar</label>
+            <input id="projLive" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
           </div>
           <div>
-            <label class="block text-slate-400 mb-1">Link do Código (GitHub)</label>
-            <input id="projRepoUrl" type="url" placeholder="https://github.com/..."
-                   class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+            <label class="block text-xs font-medium text-slate-300 mb-1" for="projRepo">Link do repositório</label>
+            <input id="projRepo" type="url" placeholder="https://github.com/..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
           </div>
         </div>
-      </div>
 
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeProjectModal()"
-                class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800">
-          Cancelar
-        </button>
-        <button type="submit"
-                class="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-semibold hover:bg-purple-500">
-          Publicar no Portfólio
-        </button>
-      </div>
-    </form>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button id="btnCancelModal" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold cursor-pointer">
+            Salvar Projeto
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = 'meu_portfolio_projetos_v1';
+  <!-- Toast de feedback -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-lg"></div>
 
-    // Projeto inicial já incluído: CryptoIR
+  <script>
+    const STORAGE_KEY = 'lucas_portfolio_projects_v1';
+    const GITHUB_USERNAME = 'lucas-xavier-tech';
+
+    // Projetos fixos em destaque
     const DEFAULT_PROJECTS = [
       {
-        id: 'cryptoir-1',
+        id: 'cryptoir',
         title: 'CryptoIR — IRPF para Criptomoedas',
         description:
-          'Aplicação web full-stack para organizar operações e apurar o Imposto de Renda de criptoativos no Brasil e no Exterior. Possui leitura automática de PDF (NuCripto) com anti-duplicidade, cálculo de Preço Médio Ponderado e assistente de IA integrado.',
+          'Aplicação web full-stack para organizar operações e apurar o Imposto de Renda de criptoativos no Brasil e no Exterior. Possui leitura automática de PDF (BluCripto) com anti-duplicidade, cálculo de Preço Médio Ponderado e assistente de IA integrado.',
         techs: ['React', 'Firebase', 'JavaScript', 'Tailwind CSS', 'IA', 'PDF.js'],
         liveUrl: 'https://cryptoir-7ca2c.web.app',
         repoUrl: 'https://github.com/lucas-xavier-tech/crypto-ir',
@@ -182,101 +232,193 @@
 
     function loadProjects() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (!Array.isArray(saved) || saved.length === 0) {
+          return [...DEFAULT_PROJECTS];
         }
+        const savedIds = new Set(saved.map((p) => p.id));
+        const merged = [...saved];
+        DEFAULT_PROJECTS.forEach((dp) => {
+          if (!savedIds.has(dp.id)) merged.unshift(dp);
+        });
+        return merged;
       } catch (e) {
-        console.error('Erro ao carregar projetos salvos:', e);
+        return [...DEFAULT_PROJECTS];
       }
-      return DEFAULT_PROJECTS;
     }
 
-    function saveProjectsToStorage(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    function saveLocalProjects(list) {
+      try {
+        const onlyLocal = list.filter((p) => !String(p.id).startsWith('gh-'));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(onlyLocal));
+      } catch (e) {
+        console.warn('Não foi possível salvar no localStorage:', e);
+      }
     }
 
     let projects = loadProjects();
 
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Busca automaticamente os repositórios públicos do GitHub e mescla no portfólio
+    async function syncGitHubRepos() {
+      try {
+        const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
+        if (!res.ok) return;
+        const repos = await res.json();
+        if (!Array.isArray(repos)) return;
+
+        // Ignora o repositório de perfil (lucas-xavier-tech) e o próprio portfólio
+        const ignoredNames = new Set([GITHUB_USERNAME.toLowerCase(), 'portfolio']);
+
+        const existingRepoUrls = new Set(
+          projects.map((p) => (p.repoUrl || '').toLowerCase().replace(/\/$/, ''))
+        );
+
+        let addedAny = false;
+        repos.forEach((repo) => {
+          if (repo.fork) return;
+          if (ignoredNames.has((repo.name || '').toLowerCase())) return;
+
+          const cleanUrl = (repo.html_url || '').toLowerCase().replace(/\/$/, '');
+          if (existingRepoUrls.has(cleanUrl)) return;
+
+          const techs = [];
+          if (repo.language) techs.push(repo.language);
+          if (Array.isArray(repo.topics)) {
+            repo.topics.forEach((t) => {
+              if (t && !techs.includes(t)) techs.push(t);
+            });
+          }
+
+          projects.push({
+            id: 'gh-' + repo.id,
+            title: repo.name,
+            description: repo.description || 'Repositório público no GitHub.',
+            techs: techs.length ? techs : ['GitHub'],
+            liveUrl: repo.homepage || '',
+            repoUrl: repo.html_url,
+            featured: false,
+            date: (repo.updated_at || String(new Date().getFullYear())).slice(0, 4)
+          });
+          addedAny = true;
+        });
+
+        if (addedAny) {
+          renderProjects();
+        }
+      } catch (err) {
+        console.error('Não foi possível sincronizar com o GitHub:', err);
+      }
+    }
+
+    function updateTechFilterOptions() {
+      const select = document.getElementById('techFilter');
+      const currentValue = select.value;
+      const techSet = new Set();
+
+      projects.forEach((p) => {
+        (p.techs || []).forEach((t) => techSet.add(t));
+      });
+
+      const sorted = Array.from(techSet).sort((a, b) => a.localeCompare(b));
+      select.innerHTML = '<option value="">Todas as tecnologias</option>';
+      sorted.forEach((tech) => {
+        const opt = document.createElement('option');
+        opt.value = tech;
+        opt.textContent = tech;
+        if (tech === currentValue) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
     function renderProjects() {
       const grid = document.getElementById('projectsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const statCount = document.getElementById('statCount');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const tech = document.getElementById('techFilter').value.toLowerCase();
+      const selectedTech = document.getElementById('techFilter').value;
+
+      statCount.textContent = String(projects.length);
+      updateTechFilterOptions();
 
       const filtered = projects.filter((p) => {
         const matchesQuery =
           !query ||
-          p.title.toLowerCase().includes(query) ||
-          p.description.toLowerCase().includes(query) ||
+          (p.title || '').toLowerCase().includes(query) ||
+          (p.description || '').toLowerCase().includes(query) ||
           (p.techs || []).some((t) => t.toLowerCase().includes(query));
-
-        const matchesTech =
-          tech === 'todas' ||
-          (p.techs || []).some((t) => t.toLowerCase().includes(tech));
-
+        const matchesTech = !selectedTech || (p.techs || []).includes(selectedTech);
         return matchesQuery && matchesTech;
       });
 
-      document.getElementById('totalProjectsStat').textContent = projects.length;
-
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-12 rounded-2xl border border-dashed border-slate-800 text-slate-400 text-sm">
-            Nenhum projeto encontrado para esse filtro.
-          </div>
-        `;
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
         return;
       }
 
+      emptyState.classList.add('hidden');
       grid.innerHTML = filtered
         .map((p) => {
-          const tagsHtml = (p.techs || [])
+          const techBadges = (p.techs || [])
             .map(
               (t) =>
-                `<span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-medium">${t}</span>`
+                `<span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700/70 text-[11px] font-medium text-slate-300">${escapeHtml(t)}</span>`
             )
             .join('');
 
+          const isLocalCustom = !p.featured && !String(p.id).startsWith('gh-');
+
           return `
-            <article class="rounded-2xl bg-slate-900 border ${
-              p.featured ? 'border-purple-500/50 shadow-lg shadow-purple-950/30' : 'border-slate-800'
-            } p-5 flex flex-col justify-between gap-4 hover:border-purple-500/60 transition">
-              <div class="space-y-3">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    ${
-                      p.featured
-                        ? '<span class="inline-block mb-1.5 text-[10px] font-bold uppercase tracking-wider text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded-full">★ Em destaque</span>'
-                        : ''
-                    }
-                    <h4 class="text-base font-bold text-white leading-snug">${p.title}</h4>
-                  </div>
+            <article class="glass-card rounded-2xl p-6 flex flex-col h-full justify-between hover:border-violet-500/50 transition group">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
                   ${
-                    !p.featured
-                      ? `<button type="button" onclick="deleteProject('${p.id}')" title="Remover" class="text-slate-500 hover:text-red-400 text-xs">Excluir</button>`
+                    p.featured
+                      ? '<span class="px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-500/40 text-violet-300 text-[11px] font-semibold uppercase tracking-wide">★ Em destaque</span>'
+                      : `<span class="text-xs text-slate-500 font-medium">${escapeHtml(p.date || '')}</span>`
+                  }
+                  ${
+                    isLocalCustom
+                      ? `<button type="button" data-delete-id="${escapeHtml(p.id)}" class="text-xs text-rose-400 hover:text-rose-300 cursor-pointer" title="Remover rascunho local">Remover</button>`
                       : ''
                   }
                 </div>
-                <p class="text-xs text-slate-300 leading-relaxed">${p.description}</p>
-                <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-white group-hover:text-violet-300 transition">${escapeHtml(p.title)}</h3>
+                  <p class="text-sm text-slate-300/90 mt-2 leading-relaxed">${escapeHtml(p.description)}</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${techBadges}
+                </div>
               </div>
 
-              <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
+              <div class="flex flex-wrap items-center gap-2.5 pt-6 mt-6 border-t border-slate-800/80">
                 ${
                   p.liveUrl
-                    ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
-                          class="flex-1 text-center px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition">
-                        Acessar Site
-                       </a>`
+                    ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs sm:text-sm font-semibold transition">Acessar Site</a>`
                     : ''
                 }
                 ${
                   p.repoUrl
-                    ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer"
-                          class="flex-1 text-center px-3 py-2 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-200 text-xs font-semibold transition">
-                        Código
-                       </a>`
+                    ? `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition">Código</a>`
                     : ''
                 }
               </div>
@@ -284,57 +426,66 @@
           `;
         })
         .join('');
+
+      grid.querySelectorAll('[data-delete-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-delete-id');
+          projects = projects.filter((item) => item.id !== id);
+          saveLocalProjects(projects);
+          renderProjects();
+          showToast('Rascunho local removido!');
+        });
+      });
     }
 
-    function openProjectModal() {
-      document.getElementById('projectModal').classList.remove('hidden');
-      document.getElementById('projectModal').classList.add('flex');
-    }
+    // Eventos da interface
+    document.getElementById('yearNow').textContent = String(new Date().getFullYear());
+    document.getElementById('searchInput').addEventListener('input', renderProjects);
+    document.getElementById('techFilter').addEventListener('change', renderProjects);
 
-    function closeProjectModal() {
-      document.getElementById('projectModal').classList.add('hidden');
-      document.getElementById('projectModal').classList.remove('flex');
-    }
+    const modal = document.getElementById('projectModal');
+    const openModal = () => modal.classList.remove('hidden');
+    const closeModal = () => modal.classList.add('hidden');
 
-    function saveProject(event) {
-      event.preventDefault();
+    document.getElementById('btnOpenModal').addEventListener('click', openModal);
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+
+    document.getElementById('projectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
       const title = document.getElementById('projTitle').value.trim();
       const description = document.getElementById('projDesc').value.trim();
-      const techsRaw = document.getElementById('projTechs').value;
-      const liveUrl = document.getElementById('projLiveUrl').value.trim();
-      const repoUrl = document.getElementById('projRepoUrl').value.trim();
-
-      const techs = techsRaw
-        .split(',')
+      const techs = document
+        .getElementById('projTechs')
+        .value.split(',')
         .map((t) => t.trim())
         .filter(Boolean);
+      const liveUrl = document.getElementById('projLive').value.trim();
+      const repoUrl = document.getElementById('projRepo').value.trim();
 
-      const newProj = {
-        id: 'proj-' + Date.now(),
+      if (!title || !description) return;
+
+      projects.unshift({
+        id: 'local-' + Date.now(),
         title,
         description,
-        techs: techs.length ? techs : ['Web'],
+        techs: techs.length ? techs : ['Projeto'],
         liveUrl,
         repoUrl,
         featured: false,
         date: String(new Date().getFullYear())
-      };
+      });
 
-      projects.unshift(newProj);
-      saveProjectsToStorage(projects);
+      saveLocalProjects(projects);
       renderProjects();
-      event.target.reset();
-      closeProjectModal();
-    }
+      e.target.reset();
+      closeModal();
+      showToast('Projeto salvo localmente neste navegador!');
+    });
 
-    function deleteProject(id) {
-      projects = projects.filter((p) => p.id !== id);
-      saveProjectsToStorage(projects);
-      renderProjects();
-    }
-
-    // Renderiza ao carregar
+    // Renderiza ao carregar e sincroniza com o GitHub
     renderProjects();
+    syncGitHubRepos();
   </script>
 </body>
 </html>
