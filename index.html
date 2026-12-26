@@ -83,16 +83,9 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <button
-            id="btnOpenModal"
-            type="button"
-            class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm shadow-lg shadow-violet-900/40 transition flex items-center gap-2 cursor-pointer"
-          >
-            <span>+ Adicionar Novo Projeto</span>
-          </button>
           <a
             href="#projetos"
-            class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200 font-medium text-sm transition"
+            class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm shadow-lg shadow-violet-900/40 transition"
           >
             Ver todos os projetos
           </a>
@@ -158,61 +151,10 @@
     </div>
   </footer>
 
-  <!-- Modal: Adicionar Novo Projeto (salvo localmente) -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div class="glass-card w-full max-w-lg rounded-2xl p-6 sm:p-7 space-y-5 border border-slate-700 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold text-white">Adicionar Novo Projeto</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Salvo apenas neste navegador (rascunho local).</p>
-        </div>
-        <button id="btnCloseModal" type="button" class="text-slate-400 hover:text-white text-xl leading-none px-2 cursor-pointer">&times;</button>
-      </div>
-
-      <form id="projectForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" for="projTitle">Nome do projeto *</label>
-          <input id="projTitle" type="text" required placeholder="Ex: Sistema de Tarefas" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" for="projDesc">Descrição *</label>
-          <textarea id="projDesc" rows="3" required placeholder="Explique o que o projeto resolve..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1" for="projTechs">Tecnologias (separadas por vírgula)</label>
-          <input id="projTechs" type="text" placeholder="React, Tailwind CSS, Firebase" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1" for="projLive">Link do site no ar</label>
-            <input id="projLive" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1" for="projRepo">Link do repositório</label>
-            <input id="projRepo" type="url" placeholder="https://github.com/..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
-          </div>
-        </div>
-
-        <div class="flex items-center justify-end gap-3 pt-2">
-          <button id="btnCancelModal" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium cursor-pointer">
-            Cancelar
-          </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold cursor-pointer">
-            Salvar Projeto
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- Toast de feedback -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-lg"></div>
 
   <script>
-    const STORAGE_KEY = 'lucas_portfolio_projects_v1';
     const GITHUB_USERNAME = 'lucas-xavier-tech';
 
     // Projetos fixos em destaque
@@ -230,40 +172,7 @@
       }
     ];
 
-    function loadProjects() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (!Array.isArray(saved) || saved.length === 0) {
-          return [...DEFAULT_PROJECTS];
-        }
-        const savedIds = new Set(saved.map((p) => p.id));
-        const merged = [...saved];
-        DEFAULT_PROJECTS.forEach((dp) => {
-          if (!savedIds.has(dp.id)) merged.unshift(dp);
-        });
-        return merged;
-      } catch (e) {
-        return [...DEFAULT_PROJECTS];
-      }
-    }
-
-    function saveLocalProjects(list) {
-      try {
-        const onlyLocal = list.filter((p) => !String(p.id).startsWith('gh-'));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(onlyLocal));
-      } catch (e) {
-        console.warn('Não foi possível salvar no localStorage:', e);
-      }
-    }
-
-    let projects = loadProjects();
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 3000);
-    }
+    let projects = [...DEFAULT_PROJECTS];
 
     // Busca automaticamente os repositórios públicos do GitHub e mescla no portfólio
     async function syncGitHubRepos() {
@@ -382,8 +291,6 @@
             )
             .join('');
 
-          const isLocalCustom = !p.featured && !String(p.id).startsWith('gh-');
-
           return `
             <article class="glass-card rounded-2xl p-6 flex flex-col h-full justify-between hover:border-violet-500/50 transition group">
               <div class="space-y-4">
@@ -392,11 +299,6 @@
                     p.featured
                       ? '<span class="px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-500/40 text-violet-300 text-[11px] font-semibold uppercase tracking-wide">★ Em destaque</span>'
                       : `<span class="text-xs text-slate-500 font-medium">${escapeHtml(p.date || '')}</span>`
-                  }
-                  ${
-                    isLocalCustom
-                      ? `<button type="button" data-delete-id="${escapeHtml(p.id)}" class="text-xs text-rose-400 hover:text-rose-300 cursor-pointer" title="Remover rascunho local">Remover</button>`
-                      : ''
                   }
                 </div>
 
@@ -426,62 +328,12 @@
           `;
         })
         .join('');
-
-      grid.querySelectorAll('[data-delete-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-delete-id');
-          projects = projects.filter((item) => item.id !== id);
-          saveLocalProjects(projects);
-          renderProjects();
-          showToast('Rascunho local removido!');
-        });
-      });
     }
 
     // Eventos da interface
     document.getElementById('yearNow').textContent = String(new Date().getFullYear());
     document.getElementById('searchInput').addEventListener('input', renderProjects);
     document.getElementById('techFilter').addEventListener('change', renderProjects);
-
-    const modal = document.getElementById('projectModal');
-    const openModal = () => modal.classList.remove('hidden');
-    const closeModal = () => modal.classList.add('hidden');
-
-    document.getElementById('btnOpenModal').addEventListener('click', openModal);
-    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
-    document.getElementById('btnCancelModal').addEventListener('click', closeModal);
-
-    document.getElementById('projectForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('projTitle').value.trim();
-      const description = document.getElementById('projDesc').value.trim();
-      const techs = document
-        .getElementById('projTechs')
-        .value.split(',')
-        .map((t) => t.trim())
-        .filter(Boolean);
-      const liveUrl = document.getElementById('projLive').value.trim();
-      const repoUrl = document.getElementById('projRepo').value.trim();
-
-      if (!title || !description) return;
-
-      projects.unshift({
-        id: 'local-' + Date.now(),
-        title,
-        description,
-        techs: techs.length ? techs : ['Projeto'],
-        liveUrl,
-        repoUrl,
-        featured: false,
-        date: String(new Date().getFullYear())
-      });
-
-      saveLocalProjects(projects);
-      renderProjects();
-      e.target.reset();
-      closeModal();
-      showToast('Projeto salvo localmente neste navegador!');
-    });
 
     // Renderiza ao carregar e sincroniza com o GitHub
     renderProjects();
