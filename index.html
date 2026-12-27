@@ -152,40 +152,23 @@
   <script>
     const GITHUB_USERNAME = 'lucas-xavier-tech';
 
-    // Lista reserva caso a API de repositórios fixados (Pinned) esteja indisponível
-    // Atualizado para remover o 'repositorio-academico'
-    const PINNED_FALLBACK = ['crypto-ir'];
+    // Arquivo gerado pelo GitHub Actions (.github/workflows/pinned.yml)
+    const PINNED_URL = `https://raw.githubusercontent.com/${GITHUB_USERNAME}/portfolio/HEAD/pinned.json`;
 
     // Lista de projetos carregados automaticamente do GitHub
     let projects = [];
 
-    // Busca automaticamente os repositórios fixados (Pinned) do perfil do GitHub
+    // Lê os repositórios fixados; se falhar, nenhum projeto recebe o selo
     async function fetchPinnedRepoNames() {
-      const endpoints = [
-        `https://gh-pinned-repos.egoist.dev/?username=${encodeURIComponent(GITHUB_USERNAME)}`,
-        `https://pinned.berrysauce.dev/get/${encodeURIComponent(GITHUB_USERNAME)}`
-      ];
-
-      for (const url of endpoints) {
-        try {
-          // Adicionado cache: 'no-store' para evitar que o navegador segure a lista antiga
-          const res = await fetch(url, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const pinned = await res.json();
-          if (Array.isArray(pinned) && pinned.length > 0) {
-            return new Set(
-              pinned
-                .map((item) => (item.repo || item.name || '').toLowerCase())
-                .filter(Boolean)
-            );
-          }
-        } catch (err) {
-          console.warn('Falha ao consultar API de Pinned:', url, err);
-        }
+      try {
+        const res = await fetch(PINNED_URL, { cache: 'no-store' });
+        if (!res.ok) return new Set();
+        const names = await res.json();
+        return new Set(names.map((name) => name.toLowerCase()));
+      } catch (err) {
+        console.warn('Não foi possível ler os fixados:', err);
+        return new Set();
       }
-
-      // Se nenhuma API responder, usa a lista reserva atualizada
-      return new Set(PINNED_FALLBACK.map((name) => name.toLowerCase()));
     }
 
     // Busca automaticamente os repositórios públicos do GitHub e destaca os fixados (Pinned)
