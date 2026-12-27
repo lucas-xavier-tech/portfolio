@@ -152,45 +152,42 @@
   <script>
     const GITHUB_USERNAME = 'lucas-xavier-tech';
 
-    // Projetos fixos em destaque
-    const DEFAULT_PROJECTS = [
-      {
-        id: 'cryptoir',
-        title: 'CryptoIR — IRPF para Criptomoedas',
-        description:
-          'Aplicação web full-stack para organizar operações e apurar o Imposto de Renda de criptoativos no Brasil e no Exterior. Possui leitura automática de PDF (NuCripto) com anti-duplicidade, cálculo de Preço Médio Ponderado e assistente de IA integrado.',
-        techs: ['React', 'Firebase', 'JavaScript', 'Tailwind CSS', 'IA', 'PDF.js'],
-        liveUrl: 'https://cryptoir-7ca2c.web.app',
-        repoUrl: 'https://github.com/lucas-xavier-tech/crypto-ir',
-        featured: true,
-        date: '2026'
+    // Lista de projetos carregados automaticamente do GitHub
+    let projects = [];
+
+    // Busca automaticamente os repositórios fixados (Pinned) do perfil do GitHub
+    async function fetchPinnedRepoNames() {
+      try {
+        const res = await fetch(`https://gh-pinned-repos.egoist.dev/?username=${encodeURIComponent(GITHUB_USERNAME)}`);
+        if (!res.ok) return new Set();
+        const pinned = await res.json();
+        if (!Array.isArray(pinned)) return new Set();
+        return new Set(pinned.map((item) => (item.repo || '').toLowerCase()));
+      } catch (err) {
+        console.warn('Não foi possível carregar os repositórios fixados (Pinned):', err);
+        return new Set();
       }
-    ];
+    }
 
-    let projects = [...DEFAULT_PROJECTS];
-
-    // Busca automaticamente os repositórios públicos do GitHub e mescla no portfólio
+    // Busca automaticamente os repositórios públicos do GitHub e destaca os fixados (Pinned)
     async function syncGitHubRepos() {
       try {
-        const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
-        if (!res.ok) return;
-        const repos = await res.json();
+        const [reposRes, pinnedNames] = await Promise.all([
+          fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`),
+          fetchPinnedRepoNames()
+        ]);
+        if (!reposRes.ok) return;
+        const repos = await reposRes.json();
         if (!Array.isArray(repos)) return;
 
         // Ignora o repositório de perfil (lucas-xavier-tech) e o próprio portfólio
         const ignoredNames = new Set([GITHUB_USERNAME.toLowerCase(), 'portfolio']);
 
-        const existingRepoUrls = new Set(
-          projects.map((p) => (p.repoUrl || '').toLowerCase().replace(/\/$/, ''))
-        );
-
-        let addedAny = false;
+        const synced = [];
         repos.forEach((repo) => {
           if (repo.fork) return;
-          if (ignoredNames.has((repo.name || '').toLowerCase())) return;
-
-          const cleanUrl = (repo.html_url || '').toLowerCase().replace(/\/$/, '');
-          if (existingRepoUrls.has(cleanUrl)) return;
+          const repoNameLower = (repo.name || '').toLowerCase();
+          if (ignoredNames.has(repoNameLower)) return;
 
           const techs = [];
           if (repo.language) techs.push(repo.language);
@@ -200,22 +197,23 @@
             });
           }
 
-          projects.push({
+          synced.push({
             id: 'gh-' + repo.id,
             title: repo.name,
             description: repo.description || 'Repositório público no GitHub.',
             techs: techs.length ? techs : ['GitHub'],
             liveUrl: repo.homepage || '',
             repoUrl: repo.html_url,
-            featured: false,
+            featured: pinnedNames.has(repoNameLower),
             date: (repo.updated_at || String(new Date().getFullYear())).slice(0, 4)
           });
-          addedAny = true;
         });
 
-        if (addedAny) {
-          renderProjects();
-        }
+        // Coloca os projetos em destaque (Pinned) primeiro
+        synced.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+        projects = synced;
+        renderProjects();
       } catch (err) {
         console.error('Não foi possível sincronizar com o GitHub:', err);
       }
