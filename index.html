@@ -199,10 +199,15 @@
             });
           }
 
+          // Descrição no formato "Nome bonito | descrição"
+          const parts = (repo.description || '').split('|');
+          const niceName = parts.length > 1 ? parts.shift().trim() : '';
+          const niceDescription = parts.join('|').trim();
+
           synced.push({
             id: 'gh-' + repo.id,
-            title: repo.name,
-            description: repo.description || 'Repositório público no GitHub.',
+            title: niceName || repo.name,
+            description: niceDescription || 'Repositório público no GitHub.',
             techs: techs.length ? techs : ['GitHub'],
             liveUrl: repo.homepage || '',
             repoUrl: repo.html_url,
