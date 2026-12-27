@@ -153,7 +153,8 @@
     const GITHUB_USERNAME = 'lucas-xavier-tech';
 
     // Lista reserva caso a API de repositórios fixados (Pinned) esteja indisponível
-    const PINNED_FALLBACK = ['crypto-ir', 'repositorio-academico'];
+    // Atualizado para remover o 'repositorio-academico'
+    const PINNED_FALLBACK = ['crypto-ir'];
 
     // Lista de projetos carregados automaticamente do GitHub
     let projects = [];
@@ -167,7 +168,8 @@
 
       for (const url of endpoints) {
         try {
-          const res = await fetch(url);
+          // Adicionado cache: 'no-store' para evitar que o navegador segure a lista antiga
+          const res = await fetch(url, { cache: 'no-store' });
           if (!res.ok) continue;
           const pinned = await res.json();
           if (Array.isArray(pinned) && pinned.length > 0) {
@@ -182,7 +184,7 @@
         }
       }
 
-      // Se nenhuma API responder, usa a lista reserva
+      // Se nenhuma API responder, usa a lista reserva atualizada
       return new Set(PINNED_FALLBACK.map((name) => name.toLowerCase()));
     }
 
